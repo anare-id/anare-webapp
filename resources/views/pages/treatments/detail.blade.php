@@ -17,23 +17,19 @@
     </div>
 </section>
 
-@if($comparison['enabled'] && (($comparison['before'] && $comparison['after']) || ($comparison['before_2'] && $comparison['after_2'])))
+@if($comparison['enabled'] && ($comparison['before'] || $comparison['after']))
 <section class="skin-comparison-section" aria-labelledby="comparison-title">
     <div class="container">
         <h2 id="comparison-title">{{ __('site.treatment.comparison') }}</h2>
-        <div class="skin-comparison-pairs">
-        @foreach(['', '_2'] as $suffix)
-        @if($comparison['before'.$suffix] && $comparison['after'.$suffix])
-        <div class="skin-comparison-grid">
-            @foreach(['before'.$suffix => __('site.treatment.before'), 'after'.$suffix => __('site.treatment.after')] as $key => $label)
+        <div class="skin-comparison-grid skin-comparison-collages">
+            @foreach(['before', 'after'] as $key)
+                @if($comparison[$key])
                 <figure>
-                    <img src="{{ asset($comparison[$key]) }}" alt="{{ $treatment['comparison_'.$key.'_alt'] ?? '' ?: $label }} — {{ !empty($comparison['illustrative']) ? __('site.treatment.illustration_alt') : $treatment['name'] }}" style="object-position: {{ $comparison['image_position'] ?: 'center 40%' }}" width="4000" height="6000" loading="lazy">
-                    <figcaption>{{ $label }}</figcaption>
+                    <img src="{{ asset($comparison[$key]) }}" alt="{{ $treatment['comparison_'.$key.'_alt'] ?? '' ?: __('site.treatment.comparison_combined').' — '.$treatment['name'] }}" loading="lazy">
+                    <figcaption>{{ __('site.treatment.comparison_combined') }}</figcaption>
                 </figure>
+                @endif
             @endforeach
-        </div>
-        @endif
-        @endforeach
         </div>
     </div>
 </section>

@@ -11,7 +11,7 @@
     <link rel="stylesheet" href="{{ asset('css/admin.css') }}?v={{ filemtime(public_path('css/admin.css')) }}">
     <link rel="stylesheet" href="{{ asset('vendor/quill/quill.snow.css') }}">
     <script src="{{ asset('vendor/quill/quill.js') }}" defer></script>
-    <script src="{{ asset('js/admin.js') }}?v={{ filemtime(public_path('js/admin.js')) }}" defer></script>
+    <script src="{{ asset('js/admin.js') }}?v={{ hash_file('sha256', public_path('js/admin.js')) }}" defer></script>
 </head>
 @php
     $accessPermissions = $seed['access']['permissions'] ?? [];
@@ -56,7 +56,7 @@
                 </details>
             </nav>
         @endif
-        <div class="sidebar-bottom"><div class="sidebar-demo"><span class="status-dot"></span><div><strong>Website CMS</strong><small>Konten tersimpan di database</small></div></div><form method="POST" action="{{ route('admin.logout') }}">@csrf<button class="sidebar-link logout-button" type="submit"><svg class="icon"><use href="#a-logout"/></svg>Keluar akun</button></form></div>
+        <div class="sidebar-bottom"><form method="POST" action="{{ route('admin.logout') }}">@csrf<button class="sidebar-link logout-button" type="submit"><svg class="icon"><use href="#a-logout"/></svg>Keluar akun</button></form></div>
     </aside>
     <div class="admin-shell">
         <header class="admin-topbar">

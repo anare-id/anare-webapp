@@ -379,11 +379,11 @@ body:has(.anare-home-hero) .home-footer { width: min(1120px, 77.777778%); }
 .skin-comparison-section { padding-block: 56px; background: var(--treatment-comparison); }
 .skin-comparison-section h2 { margin: 0 0 32px; text-align: center; }
 .skin-comparison-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; max-width: 800px; margin-inline: auto; }
-.skin-comparison-pairs { display: flex; flex-wrap: wrap; justify-content: center; gap: 96px; }
-.skin-comparison-pairs > .skin-comparison-grid { flex: 1 1 400px; min-width: 0; width: 100%; }
+.skin-comparison-collages { max-width: 1000px; gap: 96px; align-items: start; }
+.skin-comparison-grid.skin-comparison-collages img { display: block; aspect-ratio: auto; height: auto; object-fit: contain; }
+.skin-comparison-collages figure:only-child { grid-column: 1 / -1; width: min(100%, 452px); justify-self: center; }
 @media (max-width: 800px) {
-    .skin-comparison-pairs { flex-direction: column; }
-    .skin-comparison-pairs > .skin-comparison-grid { flex: none; }
+    .skin-comparison-grid.skin-comparison-collages { grid-template-columns: minmax(0, 1fr); gap: 32px; max-width: 500px; }
 }
 .skin-comparison-grid figure { min-width: 0; margin: 0; overflow: hidden; border: 1px solid var(--treatment-border); border-radius: 6px; background: #fff; }
 .skin-comparison-grid img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; object-position: center 40%; }
@@ -551,7 +551,7 @@ body:has(.anare-home-hero) .home-footer { width: min(1120px, 77.777778%); }
 .treatment-catalog-page .site-header { box-shadow: none; }
 .shape.treatment-page .site-header { background: var(--header-background, #d3c6b4); color: var(--header-text, #211e1a); }
 .treatment-catalog-page .skin-catalog { padding-block: 48px 24px; }
-.treatment-catalog-page .skin-categories { justify-content: flex-start; gap: 10px; margin-bottom: 40px; }
+.treatment-catalog-page .skin-categories { justify-content: safe center; gap: 10px; margin-bottom: 40px; }
 .treatment-catalog-page .skin-category-link { flex: 0 0 auto; min-height: 44px; padding: 10px 16px; border: 0; border-radius: 8px; background: #fff; color: var(--treatment-label); font: 500 16px/1.3 'DM Sans', sans-serif; }
 .treatment-catalog-page .skin-category-link.active, .treatment-catalog-page .skin-category-link:hover { background: var(--accent); color: #fff; }
 .treatment-catalog-page .skin-treatment-grid { gap: 32px; }

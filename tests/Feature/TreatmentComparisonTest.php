@@ -34,16 +34,16 @@ final class TreatmentComparisonTest extends TestCase
         $this->assertSame('/images/comparison-before-test.jpg', $treatment->fresh()->comparison_before);
     }
 
-    public function test_enabled_comparison_without_both_photos_has_no_fallback(): void
+    public function test_collage_can_be_displayed_without_a_second_image(): void
     {
         foreach ([null, '', '   '] as $missing) {
             foreach (['comparison_before', 'comparison_after'] as $field) {
                 $treatment = $this->treatment(['show_comparison' => true, $field => $missing]);
 
                 $this->get(route('skin.detail', $treatment->slug))->assertOk()
-                    ->assertDontSee('class="skin-comparison-section"', false)
-                    ->assertDontSee('comparison-before-test.jpg')
-                    ->assertDontSee('comparison-after-test.jpg');
+                    ->assertSee('class="skin-comparison-section"', false)
+                    ->assertSee($field === 'comparison_before' ? 'comparison-after-test.jpg' : 'comparison-before-test.jpg')
+                    ->assertSee('SEBELUM &amp; SESUDAH', false);
             }
         }
     }
@@ -82,7 +82,7 @@ final class TreatmentComparisonTest extends TestCase
         $this->assertFalse($this->treatment()->fresh()->show_comparison);
     }
 
-    public function test_second_pair_requires_both_photos_and_respects_visibility(): void
+    public function test_legacy_second_pair_is_not_rendered_in_the_two_collage_layout(): void
     {
         $treatment = $this->treatment([
             'show_comparison' => true,
@@ -93,8 +93,8 @@ final class TreatmentComparisonTest extends TestCase
 
         $this->get(route('skin.detail', $treatment->slug))->assertOk()
             ->assertSee('comparison-before-test.jpg')
-            ->assertSee('second-before.jpg')->assertSee('second-after.jpg')
-            ->assertSee('Second result before treatment');
+            ->assertDontSee('second-before.jpg')->assertDontSee('second-after.jpg')
+            ->assertSee('skin-comparison-collages');
 
         $treatment->update(['comparison_after_2' => null]);
         $this->get(route('skin.detail', $treatment->slug))->assertOk()
@@ -102,8 +102,8 @@ final class TreatmentComparisonTest extends TestCase
 
         $treatment->update(['comparison_after_2' => '/images/second-after.jpg', 'comparison_before' => null]);
         $this->get(route('skin.detail', $treatment->slug))->assertOk()
-            ->assertSee('second-before.jpg')->assertSee('second-after.jpg')
-            ->assertDontSee('comparison-after-test.jpg');
+            ->assertDontSee('second-before.jpg')->assertDontSee('second-after.jpg')
+            ->assertSee('comparison-after-test.jpg');
 
         $treatment->update(['show_comparison' => false]);
         $this->get(route('skin.detail', $treatment->slug))->assertOk()
