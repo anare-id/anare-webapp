@@ -14,8 +14,8 @@ class SetLocale
         $supported = array_keys(config('app.supported_locales', ['id' => 'Bahasa Indonesia', 'en' => 'English']));
         $locale = $request->session()->get('locale');
         if (!is_string($locale) || !in_array($locale, $supported, true)) $locale = $request->cookie('site_locale');
-        if (!is_string($locale) || !in_array($locale, $supported, true)) $locale = config('app.default_locale', 'en');
-        App::setLocale(in_array($locale, $supported, true) ? $locale : 'en');
+        if (!is_string($locale) || !in_array($locale, $supported, true)) $locale = config('app.default_locale', 'id');
+        App::setLocale(in_array($locale, $supported, true) ? $locale : 'id');
 
         return $next($request);
     }
